@@ -1,0 +1,83 @@
+LedgerFlow customer research
+How a studio handles deposits and overdue reminders
+
+Interview ID    INT-REC-01
+Date            2026-11-23
+Owner           Customer Success
+Participant     P-08, bookkeeper at Cedar Studio, account ORG-68
+Version         1.1, extended transcript
+Status          Edited research transcript
+Language        English
+Data            Synthetic. All names, identifiers and events are fictional.
+
+[00:00] Interviewer
+Could you take me through the last payment you had to investigate?
+
+[00:07] P-08
+Last Monday, November 16, I was doing the books for Cedar Studio. We look after websites for small shops. I opened the bank feed at about a quarter past nine. There was a CAD 180 deposit, DEP-701. The description just said "TRANSFER." I couldn't see who sent it.
+
+[00:39] Interviewer
+How did you work out which invoice to close?
+
+[00:43] P-08
+I searched the open invoices for 180. There were two. Pine Books had invoice INV-1041, due on November 10. Lake Florist had INV-1048, due on November 13. I wrote the numbers on a sticky note, then opened our shared inbox. I nearly picked Pine because it was older. The payment notice from Lake had 1048 in the message. That's the one I confirmed. Pine still owed us.
+
+[01:08] Interviewer
+What information would have saved you a trip to another screen?
+
+[01:12] P-08
+Put the two customer names, invoice numbers and dates beside the bank line. Leave me a way to come back if I can't tell. I'd still have needed the email that morning. But I wouldn't have had to keep both invoices open to remember which was which.
+
+[01:41] Interviewer
+You used the word "automatic" in the survey. Which step did you mean?
+
+[01:47] P-08
+The hunting. If you can pull up the right choices, I'll give it the okay. Sometimes we receive a deposit for a new job before the invoice even exists. There might be one old invoice for exactly that amount. It doesn't mean the old one got paid.
+
+[02:19] Interviewer
+How do you use the dates?
+
+[02:22] P-08
+Lake sent the money Friday and the bank showed it on Monday. Another client sent a cheque six weeks late. I'd want to see that old invoice even if something newer also looked right. I don't have a fixed cutoff.
+
+[02:46] Interviewer
+What happened the last time a customer paid for two jobs together?
+
+[02:49] P-08
+Juniper Cafe sent CAD 450 on November 18. That's DEP-702. They put both invoice numbers in the email. INV-1052 was CAD 200 for photos and INV-1053 was CAD 250 for the menu. Neither came up when I searched 450. Then I noticed we had a completely different customer, Harbour Dental, with a CAD 450 bill, INV-1060. The amount search found that one.
+
+[03:26] Interviewer
+What did you do with that result?
+
+[03:30] P-08
+I backed out. I put the two Juniper numbers in a note for the owner, who handles those payments outside this screen. I'd love to tick both boxes and see what was left, even if someone else had to sign it off. Right now I have to remember not to touch that Harbour invoice.
+
+[04:02] Interviewer
+What happened to Juniper's reminders?
+
+[04:06] P-08
+The next morning Juniper forwarded us a payment reminder and their transfer receipt in the same email. They'd paid us in full. I spent the next ten minutes writing an apology. That's what I most want to avoid. I wish I could say "please wait on these two invoices while we check."
+
+[04:42] Interviewer
+Would it help to pause reminders for everyone with a possible match?
+
+[04:46] P-08
+No. Think about Pine and Lake. Pine still owed us. The fact someone paid 180 shouldn't stop us chasing everyone else who owes 180. I want to pick the invoice and explain why. The owner should see which ones I've put aside.
+
+[05:14] Interviewer
+What about a payment that covers only part of an invoice?
+
+[05:19] P-08
+We had that with a print order. The job was CAD 300, and CAD 120 came in up front. If I close the whole thing, nobody follows up on the remaining CAD 180. I just leave it for the owner. I'd rather the screen told me it couldn't do that yet.
+
+[05:50] Interviewer
+How do you and the owner coordinate when you're both working?
+
+[05:54] P-08
+Last month I left an invoice open over lunch. The owner dealt with the deposit while I was away. When I came back it wouldn't save. I thought the bank feed was down. I'd have been fine if the message had told me someone had already done it.
+
+[06:22] Interviewer
+If the team could change one thing first, what would you choose?
+
+[06:26] P-08
+Show everything I need to compare in one place. Then let me come back to the ones I'm unsure about. I can live with clicking Confirm. Calling a client to explain why we asked them to pay twice is the part that bothers me.

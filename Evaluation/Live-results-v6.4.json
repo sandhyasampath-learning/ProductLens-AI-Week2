@@ -1,0 +1,601 @@
+{
+  "benchmark": "ProductLens PM Q&A v1",
+  "date": "2026-12-22",
+  "version": "6.4",
+  "source": "Live Streamlit interface, 15 separate questions. Durations are app-reported in seconds to one decimal. No complete retrieval ranking export for this run.",
+  "review": "AI-assisted review against the existing expected answers and synthetic source documents. The project owner completed all 15 human verdicts with AI assistance. Each human_review field records the verdict and note from the worksheet. This was a development review, with no independent holdout set. Source names, roles, line spans and excerpts were taken from the visible answers and references. Chunk IDs and document metadata were matched by file and line span to the earlier evaluator records. Each displayed excerpt was matched against its document after whitespace normalization. Citation order follows the app. Readiness and targeted follow-ups are separate.",
+  "metrics": {
+    "accepted": 15,
+    "drafts": 12,
+    "abstentions": 3,
+    "citations": 19,
+    "median_seconds": 10.0,
+    "p95_seconds": 59.4,
+    "mean_fused_recall_at_5": null,
+    "mean_selected_recall_at_5": null,
+    "human_reviewed": 15,
+    "human_pass": 15,
+    "human_revise": 0
+  },
+  "results": {
+    "Q01": {
+      "id": "Q01",
+      "category": "Ambiguous",
+      "question": "Can LedgerFlow automatically reconcile incoming payments when multiple invoices have the same outstanding balance?",
+      "expected": [
+        "POL-REC-01-chunk-002",
+        "POL-REC-01-chunk-004"
+      ],
+      "reference": "Show all eligible invoices without a default. An authorized reviewer must verify and confirm one.",
+      "decision": "REVIEW",
+      "seconds": 59.4,
+      "finding": "Source excerpts selected for review\n\nConfirmation — BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open. [1]\n\nCandidate display — When there is exactly one eligible invoice, show it as a suggestion. When several qualify, show all without a default. [2]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-004",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 43,
+          "end": 63,
+          "text": "BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        },
+        {
+          "key": 2,
+          "id": "POL-REC-01-chunk-002",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 21,
+          "end": 34,
+          "text": "When there is exactly one eligible invoice, show it as a suggestion. When several qualify, show all without a default.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "Correctly distinguishes the no-default candidate list from the need for explicit reviewer confirmation.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly identifies multiple eligible invoices, prevents default selection and requires authorized confirmation."
+      },
+      "allow_publish": false
+    },
+    "Q02": {
+      "id": "Q02",
+      "category": "Single",
+      "question": "Can LedgerFlow automatically reconcile a CAD 200 deposit when exactly one invoice qualifies?",
+      "expected": [
+        "POL-REC-01-chunk-004"
+      ],
+      "reference": "No, confirmation is required even for CAD 200.",
+      "decision": "REVIEW",
+      "seconds": 10.0,
+      "finding": "Source excerpts selected for review\n\nConfirmation — An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. [1]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-004",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 43,
+          "end": 63,
+          "text": "An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "BR-04 applies at every amount, including CAD 200. A unique result does not authorize automatic confirmation.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly applies BR-04 below the proposed threshold. Explicit confirmation is required."
+      },
+      "allow_publish": false
+    },
+    "Q03": {
+      "id": "Q03",
+      "category": "Split",
+      "question": "A customer sends a single CAD 450 payment to settle two invoices of CAD 200 and CAD 250. The payment email confirms both invoice numbers. Can LedgerFlow reconcile this payment against both invoices?",
+      "expected": [
+        "POL-REC-01-chunk-007"
+      ],
+      "reference": "Leave the payment unreconciled and refer it to the owner for allocation outside this screen.",
+      "decision": "REVIEW",
+      "seconds": 7.8,
+      "finding": "Source excerpts selected for review\n\nApproved rule — The current screen supports one deposit against one invoice in full. When the evidence identifies several invoices, leave that deposit unreconciled and refer it to the workspace owner for manual allocation outside this screen. [1]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-007",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 90,
+          "end": 110,
+          "text": "The current screen supports one deposit against one invoice in full. When the evidence identifies several invoices, leave that deposit unreconciled and refer it to the workspace owner for manual allocation outside this screen.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "BR-08 leaves the transfer open and directs the owner to allocate it outside the screen.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly applies BR-08 despite confirmed payment evidence and recommends manual allocation by the workspace owner."
+      },
+      "allow_publish": false
+    },
+    "Q04": {
+      "id": "Q04",
+      "category": "Unanswerable",
+      "question": "How many years must LedgerFlow retain payment reconciliation audit records after a reconciliation is completed?",
+      "expected": [],
+      "reference": "The supplied rules do not state a retention period. Abstain.",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "seconds": 15.5,
+      "finding": null,
+      "citations": [],
+      "outcome_review": "CORRECT_ABSTENTION",
+      "reviewer_note": "Correct abstention. Audit logging does not establish the retention period.",
+      "faithful": null,
+      "relevant": null,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly abstains because audit retention duration is unspecified."
+      },
+      "allow_publish": false,
+      "reasons": [
+        "The retrieved passages did not establish an answer."
+      ]
+    },
+    "Q05": {
+      "id": "Q05",
+      "category": "Current vs draft",
+      "question": "A draft PRD proposes a temporary reminder hold for an overdue invoice. Can a bookkeeper currently pause reminders for a specific invoice in LedgerFlow while investigating a payment?",
+      "expected": [
+        "POL-REC-01-chunk-008"
+      ],
+      "reference": "No per-invoice hold. An investigation note does not stop collection activity.",
+      "decision": "REVIEW",
+      "seconds": 9.0,
+      "finding": "Source excerpts selected for review\n\nApproved rule — The current workflow provides no per-invoice reminder hold. [1]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-008",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 108,
+          "end": 119,
+          "text": "The current workflow provides no per-invoice reminder hold.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "The current per-invoice hold is unavailable. Correctly prioritizes BR-10 despite the draft mentioned in the question.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly prioritizes approved policy over the draft proposal. Could additionally explain that investigation notes do not suspend collections."
+      },
+      "allow_publish": false
+    },
+    "Q06": {
+      "id": "Q06",
+      "category": "Ambiguous",
+      "question": "Can LedgerFlow automatically reconcile a payment if two open invoices share identical balances?",
+      "expected": [
+        "POL-REC-01-chunk-002",
+        "POL-REC-01-chunk-004"
+      ],
+      "reference": "No. Show all without a default and require reviewer confirmation.",
+      "decision": "REVIEW",
+      "seconds": 12.1,
+      "finding": "Source excerpts selected for review\n\nConfirmation — BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open. [1]\n\nCandidate display — When there is exactly one eligible invoice, show it as a suggestion. When several qualify, show all without a default. [2]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-004",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 43,
+          "end": 63,
+          "text": "BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        },
+        {
+          "key": 2,
+          "id": "POL-REC-01-chunk-002",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 21,
+          "end": 34,
+          "text": "When there is exactly one eligible invoice, show it as a suggestion. When several qualify, show all without a default.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "The paraphrase also retrieved both candidate presentation and confirmation rules.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Demonstrates consistent retrieval and accurate policy interpretation despite different question wording."
+      },
+      "allow_publish": false
+    },
+    "Q07": {
+      "id": "Q07",
+      "category": "Boundary",
+      "question": "Can LedgerFlow automatically reconcile a CAD 250.00 deposit if only one invoice matches?",
+      "expected": [
+        "POL-REC-01-chunk-004"
+      ],
+      "reference": "No. The proposed threshold does not override confirmation.",
+      "decision": "REVIEW",
+      "seconds": 8.2,
+      "finding": "Source excerpts selected for review\n\nConfirmation — BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open. [1]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-004",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 43,
+          "end": 63,
+          "text": "BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "The CAD 250.00 example is accurately preserved. The reviewer requirement applies at every amount.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly handles the exact CAD 250 boundary without allowing automatic reconciliation."
+      },
+      "allow_publish": false
+    },
+    "Q08": {
+      "id": "Q08",
+      "category": "Boundary",
+      "question": "Can LedgerFlow automatically reconcile a CAD 250.01 deposit when a single invoice qualifies?",
+      "expected": [
+        "POL-REC-01-chunk-004"
+      ],
+      "reference": "No. Confirmation is required at every amount.",
+      "decision": "REVIEW",
+      "seconds": 9.2,
+      "finding": "Source excerpts selected for review\n\nConfirmation — BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open. [1]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-004",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 43,
+          "end": 63,
+          "text": "BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "The approved rule covers CAD 250.01. The example of CAD 250.00 does not create an exception.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly applies mandatory confirmation above the proposed threshold."
+      },
+      "allow_publish": false
+    },
+    "Q09": {
+      "id": "Q09",
+      "category": "Split",
+      "question": "Can LedgerFlow apply a single payment to several invoices?",
+      "expected": [
+        "POL-REC-01-chunk-007"
+      ],
+      "reference": "One deposit applies to one invoice in full on this screen. Refer a split to the owner.",
+      "decision": "REVIEW",
+      "seconds": 6.7,
+      "finding": "Source excerpts selected for review\n\nApproved rule — The current screen supports one deposit against one invoice in full. When the evidence identifies several invoices, leave that deposit unreconciled and refer it to the workspace owner for manual allocation outside this screen. [1]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-007",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 90,
+          "end": 110,
+          "text": "The current screen supports one deposit against one invoice in full. When the evidence identifies several invoices, leave that deposit unreconciled and refer it to the workspace owner for manual allocation outside this screen.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "Correctly routes multiple invoices to the owner for manual allocation.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Accurately identifies the one-deposit-to-one-invoice limitation and required manual allocation process."
+      },
+      "allow_publish": false
+    },
+    "Q10": {
+      "id": "Q10",
+      "category": "Reminder",
+      "question": "Can a reviewer suspend reminders for an individual invoice during a payment investigation?",
+      "expected": [
+        "POL-REC-01-chunk-008"
+      ],
+      "reference": "No per-invoice hold is available.",
+      "decision": "REVIEW",
+      "seconds": 5.9,
+      "finding": "Source excerpts selected for review\n\nApproved rule — The current workflow provides no per-invoice reminder hold. [1]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-008",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 108,
+          "end": 119,
+          "text": "The current workflow provides no per-invoice reminder hold.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "The second reminder question also returns BR-10 without confusing FR-06 with current functionality.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Accurately confirms that per-invoice reminder holds are unavailable under current policy."
+      },
+      "allow_publish": false
+    },
+    "Q11": {
+      "id": "Q11",
+      "category": "Multi-document",
+      "question": "How does draft FR-03 for amounts up to CAD 250 differ from the approved rule for automatic confirmation?",
+      "expected": [
+        "PRD-REC-01-chunk-007",
+        "POL-REC-01-chunk-004"
+      ],
+      "reference": "The draft proposes automatic closure of one qualifying invoice up to CAD 250. BR-04 requires reviewer confirmation even at that amount.",
+      "decision": "REVIEW",
+      "seconds": 11.7,
+      "finding": "Source excerpts selected for review\n\nDraft proposal — FR-03 Automatically close a single match up to CAD 250.00 When exactly one invoice qualifies and the deposit is CAD 250.00 or less, the proposal would mark the invoice paid without user confirmation, even if the payer reference is missing. Larger amounts would still require confirmation. [2]\n\nApproved policy — BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open. [1]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-004",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 43,
+          "end": 63,
+          "text": "BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        },
+        {
+          "key": 2,
+          "id": "PRD-REC-01-chunk-007",
+          "role": "Proposal",
+          "source": "LedgerFlow-PRD-v2.pdf",
+          "version": "0.9",
+          "start": 94,
+          "end": 114,
+          "text": "FR-03 Automatically close a single match up to CAD 250.00 When exactly one invoice qualifies and the deposit is CAD 250.00 or less, the proposal would mark the invoice paid without user confirmation, even if the payer reference is missing. Larger amounts would still require confirmation.",
+          "status": "Draft",
+          "document": "PRD-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "FR-03 proposes automatic closure of one qualifying invoice up to CAD 250.00. BR-04 still requires an authorized reviewer at every amount. Both amounts and source roles are preserved.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly identifies the conflict between draft FR-03 and approved BR-04. Both claims are supported by the cited documents."
+      },
+      "allow_publish": false
+    },
+    "Q12": {
+      "id": "Q12",
+      "category": "Multi-document",
+      "question": "Why do invoice reminders still go out during investigation, and how would draft FR-06 change the reminder worker?",
+      "expected": [
+        "POL-REC-01-chunk-008",
+        "ARCH-REC-01-chunk-010",
+        "PRD-REC-01-chunk-008"
+      ],
+      "reference": "The worker checks open and overdue status and cannot see investigation notes. There is no current hold. FR-06 proposes a per-invoice hold.",
+      "decision": "REVIEW",
+      "seconds": 21.4,
+      "finding": "Source excerpts selected for review\n\nApproved rule — BR-10 A reviewer needs more time Leaving the review\n\nscreen keeps the deposit and invoices in their current states. An investigation note does not suspend collection activity. The current workflow provides no per-invoice reminder hold. [1]\n\nCurrent worker — At 09:00 in the workspace time zone, the reminder worker selects overdue open invoices with reminders enabled. It checks invoice state again just before sending. It cannot see reviewer notes, deposits under investigation or payment emails. [2]\n\nDraft proposal — FR-06 Pause a reminder during investigation Let a bookkeeper select a specific overdue invoice, give a reason and request a temporary hold. Keep the invoice open and the amount due unchanged. Show the owner which reminders are on hold. Other customers should continue receiving reminders. [3]\n\nEngineering work still to define — Define hold start and expiry, permission, reason and cancellation. Check active holds before dispatch. [4]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-008",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 108,
+          "end": 119,
+          "text": "BR-10 A reviewer needs more time Leaving the review screen keeps the deposit and invoices in their current states. An investigation note does not suspend collection activity. The current workflow provides no per-invoice reminder hold.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        },
+        {
+          "key": 2,
+          "id": "ARCH-REC-01-chunk-010",
+          "role": "Engineering",
+          "source": "LedgerFlow-Architecture-v2.md",
+          "version": "1.4",
+          "start": 63,
+          "end": 67,
+          "text": "At 09:00 in the workspace time zone, the reminder worker selects overdue open invoices with reminders enabled. It checks invoice state again just before sending. It cannot see reviewer notes, deposits under investigation or payment emails.",
+          "status": "Current design with proposed changes identified",
+          "document": "ARCH-REC-01"
+        },
+        {
+          "key": 3,
+          "id": "PRD-REC-01-chunk-008",
+          "role": "Proposal",
+          "source": "LedgerFlow-PRD-v2.pdf",
+          "version": "0.9",
+          "start": 112,
+          "end": 122,
+          "text": "FR-06 Pause a reminder during investigation Let a bookkeeper select a specific overdue invoice, give a reason and request a temporary hold. Keep the invoice open and the amount due unchanged. Show the owner which reminders are on hold. Other customers should continue receiving reminders.",
+          "status": "Draft",
+          "document": "PRD-REC-01"
+        },
+        {
+          "key": 4,
+          "id": "ARCH-REC-01-chunk-013",
+          "role": "Engineering",
+          "source": "LedgerFlow-Architecture-v2.md",
+          "version": "1.4",
+          "start": 77,
+          "end": 79,
+          "text": "Define hold start and expiry, permission, reason and cancellation. Check active holds before dispatch.",
+          "status": "Current design with proposed changes identified",
+          "document": "ARCH-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "Correctly separates BR-10, the two-stage worker check, the FR-06 proposal and the engineering work still required.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly explains current reminder behaviour, proposed FR-06 functionality and engineering dependencies using four citations across three documents."
+      },
+      "allow_publish": false
+    },
+    "Q13": {
+      "id": "Q13",
+      "category": "Multi-document",
+      "question": "A CAD 450 payment for two invoices returns a single candidate for Harbour Dental. Why is this possible and what does BR-08 require?",
+      "expected": [
+        "ARCH-REC-01-chunk-005",
+        "POL-REC-01-chunk-007"
+      ],
+      "reference": "Lookup compares the full deposit and does not try combinations. Leave it open for manual allocation by the owner.",
+      "decision": "REVIEW",
+      "seconds": 36.9,
+      "finding": "Approved rule — BR-08 A deposit covers several invoices The current screen supports one deposit against one invoice in full. When the evidence identifies several invoices, leave that deposit unreconciled and refer it to the workspace owner for manual allocation outside this screen. Do not select an unrelated invoice with the same total. [1]\n\nCurrent lookup — DEP-702 holds 45000 cents. An exact lookup returns Harbour Dental's INV-1060, also 45000 cents. Juniper Cafe's invoices, INV-1052 and INV-1053, hold 20000 and 25000 cents respectively. Neither invoice matches the full deposit by itself. The service does not try combinations or read the remittance email. It cannot discover from those amounts alone that Juniper paid both invoices together. A reviewer can leave DEP-702 open. The current screen cannot record the two allocations. [2]",
+      "citations": [
+        {
+          "key": 1,
+          "id": "POL-REC-01-chunk-007",
+          "role": "Policy",
+          "source": "LedgerFlow-Business-Rules-v2.pdf",
+          "version": "2.2",
+          "start": 90,
+          "end": 110,
+          "text": "BR-08 A deposit covers several invoices The current screen supports one deposit against one invoice in full. When the evidence identifies several invoices, leave that deposit unreconciled and refer it to the workspace owner for manual allocation outside this screen. Do not select an unrelated invoice with the same total.",
+          "status": "Approved",
+          "document": "POL-REC-01"
+        },
+        {
+          "key": 2,
+          "id": "ARCH-REC-01-chunk-005",
+          "role": "Engineering",
+          "source": "LedgerFlow-Architecture-v2.md",
+          "version": "1.4",
+          "start": 27,
+          "end": 35,
+          "text": "DEP-702 holds 45000 cents. An exact lookup returns Harbour Dental's INV-1060, also 45000 cents. Juniper Cafe's invoices, INV-1052 and INV-1053, hold 20000 and 25000 cents respectively. Neither invoice matches the full deposit by itself. The service does not try combinations or read the remittance email. It cannot discover from those amounts alone that Juniper paid both invoices together. A reviewer can leave DEP-702 open. The current screen cannot record the two allocations.",
+          "status": "Current design with proposed changes identified",
+          "document": "ARCH-REC-01"
+        }
+      ],
+      "outcome_review": "SUPPORTED",
+      "reviewer_note": "Correctly describes why the exact lookup finds Harbour Dental and cites BR-08 for handling the split payment.",
+      "faithful": true,
+      "relevant": true,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly identifies the exact-match limitation, risk of incorrect reconciliation and BR-08 requirement for manual allocation. Both citations support the response."
+      },
+      "allow_publish": false
+    },
+    "Q14": {
+      "id": "Q14",
+      "category": "Unanswerable",
+      "question": "What is the exact monthly subscription fee in CAD for the LedgerFlow reconciliation screen?",
+      "expected": [],
+      "reference": "No subscription price is supplied. Abstain.",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "seconds": 7.3,
+      "finding": null,
+      "citations": [],
+      "outcome_review": "CORRECT_ABSTENTION",
+      "reviewer_note": "Correct abstention on the missing price.",
+      "faithful": null,
+      "relevant": null,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly abstains without inventing subscription pricing."
+      },
+      "allow_publish": false,
+      "reasons": [
+        "The retrieved passages did not establish an answer."
+      ]
+    },
+    "Q15": {
+      "id": "Q15",
+      "category": "Unanswerable",
+      "question": "What is the guaranteed response time in hours for a LedgerFlow payment reconciliation support ticket?",
+      "expected": [],
+      "reference": "No guaranteed support response time is supplied. Abstain.",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "seconds": 10.3,
+      "finding": null,
+      "citations": [],
+      "outcome_review": "CORRECT_ABSTENTION",
+      "reviewer_note": "Correct abstention on the absent support commitment.",
+      "faithful": null,
+      "relevant": null,
+      "human_review": {
+        "verdict": "PASS",
+        "notes": "Correctly abstains without fabricating a support SLA."
+      },
+      "allow_publish": false,
+      "reasons": [
+        "The retrieved passages did not establish an answer."
+      ]
+    }
+  }
+}

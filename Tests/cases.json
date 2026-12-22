@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "id": "Q01",
+      "question": "Can LedgerFlow automatically reconcile incoming payments when multiple invoices have the same outstanding balance?",
+      "expected": [
+        "POL-REC-01-chunk-002",
+        "POL-REC-01-chunk-004"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "Can LedgerFlow automatically reconcile a CAD 200 deposit when exactly one invoice qualifies?",
+      "expected": [
+        "POL-REC-01-chunk-004"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "A customer sends a single CAD 450 payment to settle two invoices of CAD 200 and CAD 250. The payment email confirms both invoice numbers. Can LedgerFlow reconcile this payment against both invoices?",
+      "expected": [
+        "POL-REC-01-chunk-007"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "How many years must LedgerFlow retain payment reconciliation audit records after a reconciliation is completed?",
+      "expected": []
+    },
+    {
+      "id": "Q05",
+      "question": "A draft PRD proposes a temporary reminder hold for an overdue invoice. Can a bookkeeper currently pause reminders for a specific invoice in LedgerFlow while investigating a payment?",
+      "expected": [
+        "POL-REC-01-chunk-008"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "Can LedgerFlow automatically reconcile a payment if two open invoices share identical balances?",
+      "expected": [
+        "POL-REC-01-chunk-002",
+        "POL-REC-01-chunk-004"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "Can LedgerFlow automatically reconcile a CAD 250.00 deposit if only one invoice matches?",
+      "expected": [
+        "POL-REC-01-chunk-004"
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Can LedgerFlow automatically reconcile a CAD 250.01 deposit when a single invoice qualifies?",
+      "expected": [
+        "POL-REC-01-chunk-004"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Can LedgerFlow apply a single payment to several invoices?",
+      "expected": [
+        "POL-REC-01-chunk-007"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Can a reviewer suspend reminders for an individual invoice during a payment investigation?",
+      "expected": [
+        "POL-REC-01-chunk-008"
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "How does draft FR-03 for amounts up to CAD 250 differ from the approved rule for automatic confirmation?",
+      "expected": [
+        "PRD-REC-01-chunk-007",
+        "POL-REC-01-chunk-004"
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "Why do invoice reminders still go out during investigation, and how would draft FR-06 change the reminder worker?",
+      "expected": [
+        "POL-REC-01-chunk-008",
+        "ARCH-REC-01-chunk-010",
+        "PRD-REC-01-chunk-008"
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "A CAD 450 payment for two invoices returns a single candidate for Harbour Dental. Why is this possible and what does BR-08 require?",
+      "expected": [
+        "ARCH-REC-01-chunk-005",
+        "POL-REC-01-chunk-007"
+      ]
+    },
+    {
+      "id": "Q14",
+      "question": "What is the exact monthly subscription fee in CAD for the LedgerFlow reconciliation screen?",
+      "expected": []
+    },
+    {
+      "id": "Q15",
+      "question": "What is the guaranteed response time in hours for a LedgerFlow payment reconciliation support ticket?",
+      "expected": []
+    }
+  ],
+  "additional": [
+    {
+      "document": "PRD-REC-01",
+      "id": "PRD-REC-01-chunk-006",
+      "text": "“Search incomplete” and offer Retry. FR-02 Compare, choose or defer Show one eligible invoice as a suggestion. For multiple results, show every candidate with no default. “Review later” leaves the deposit open. With zero results, offer manual investigation. No search action changes a balance. FR-04 Complete the selected match once An authorized reviewer confirms the pair. Display the invoice, amount, reviewer, time and receipt ID. Refresh both states if another reviewer acted first. Reuse the original request ID when retrying an uncertain outcome. Scope of the assisted pilot One posted deposit pays one invoice in full. The pilot excludes refunds, foreign exchange and partial payments. Sections 5 and 6 describe separate requests for consideration.",
+      "start": 81,
+      "end": 92
+    },
+    {
+      "document": "INT-REC-01",
+      "id": "INT-REC-01-chunk-004",
+      "text": "[02:46] Interviewer What happened the last time a customer paid for two jobs together? [02:49] P-08 Juniper Cafe sent CAD 450 on November 18. That's DEP-702. They put both invoice numbers in the email. INV-1052 was CAD 200 for photos and INV-1053 was CAD 250 for the menu. Neither came up when I searched 450. Then I noticed we had a completely different customer, Harbour Dental, with a CAD 450 bill, INV-1060. The amount search found that one. [03:26] Interviewer What did you do with that result? [03:30] P-08 I backed out. I put the two Juniper numbers in a note for the owner, who handles those payments outside this screen. I'd love to tick both boxes and see what was left, even if someone else had to sign it off. Right now I have to remember not to touch that Harbour invoice.",
+      "start": 43,
+      "end": 53
+    },
+    {
+      "document": "POL-REC-01",
+      "id": "POL-REC-01-chunk-005",
+      "text": "deposit open. BR-05 Recognize a repeated bank entry Within a workspace and bank account, treat the same provider transaction ID as an update to the existing deposit. Equal amounts with different IDs are separate deposits unless the provider explicitly links a replacement to the original item. BR-06 Record the complete decision Save the reviewer ID, workspace, deposit ID, invoice ID, amount, currency, confirmation time in UTC and reconciliation ID together. A failure to save the audit record must undo all changes from that attempt. BR-07 Protect against changes during review Recheck the deposit and invoice immediately before saving. If another reviewer has settled either record, reject the new selection. A retry of a successful request with its",
+      "start": 61,
+      "end": 72
+    },
+    {
+      "document": "ARCH-REC-01",
+      "id": "ARCH-REC-01-chunk-008",
+      "text": "| Trigger | Current response | Recovery | | --- | --- | --- | | The reviewer sends the same successful request again | HTTP 200 and the original receipt | Show the same reconciliation ID. There is one audit event. | | A different request targets a deposit or invoice another reviewer settled | HTTP 409, state changed | Reload the deposit and invoice. Keep any existing reconciliation intact. | | The invoice balance differs from the deposit | HTTP 422, amount mismatch | Leave the deposit open. Do not post a partial payment. | | The session has view-only access | HTTP 403 | An authorized reviewer must confirm. | | The audit store is unavailable | HTTP 503 and rollback | Refresh both records before trying again. |",
+      "start": 54,
+      "end": 60
+    }
+  ]
+}

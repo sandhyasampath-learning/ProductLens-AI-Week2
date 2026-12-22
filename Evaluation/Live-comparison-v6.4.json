@@ -1,0 +1,26 @@
+{
+  "version": "6.4",
+  "scope": "Live targeted retest through Streamlit. Separate from the 15-case run.",
+  "checks": [
+    {
+      "test": "Q11",
+      "question": "How does draft FR-03 for amounts up to CAD 250 differ from the approved rule for automatic confirmation?",
+      "finding": "Source excerpts selected for review Draft proposal — FR-03 Automatically close a single match up to CAD 250.00 When exactly one invoice qualifies and the deposit is CAD 250.00 or less, the proposal would mark the invoice paid without user confirmation, even if the payer reference is missing. Larger amounts would still require confirmation. [2] Approved policy — BR-04 An authorized reviewer must confirm every reconciliation The reviewer must verify the payment evidence, select one qualifying invoice and explicitly confirm. This applies at every amount, including CAD 250.00 or less. One exact result never authorizes automatic confirmation. If the payer is uncertain, leave the deposit open. [1]",
+      "status": "REVIEW · 42.1 s · Automatic publishing off",
+      "citations": [
+        "[1] Policy · LedgerFlow-Business-Rules-v2.pdf · lines 43–63",
+        "[2] Proposal · LedgerFlow-PRD-v2.pdf · lines 94–114"
+      ]
+    },
+    {
+      "test": "Q11 follow-up",
+      "question": "What if the payment amount is CAD 250.01 instead? Would the two approaches still differ?",
+      "finding": "Both approaches require confirmation at CAD 250.01. [2] [1] Draft FR-03 — The payment exceeds the CAD 250.00 limit, so confirmation is still required. [2] Approved BR-04 — An authorized reviewer must explicitly confirm every reconciliation, regardless of amount. [1] Basis: payment amount compared with the cited draft limit in cents.",
+      "status": "REVIEW · 29.7 s · Automatic publishing off",
+      "citations": [
+        "[1] Policy · LedgerFlow-Business-Rules-v2.pdf · lines 43–63",
+        "[2] Proposal · LedgerFlow-PRD-v2.pdf · lines 94–114"
+      ]
+    }
+  ]
+}
